@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Cashew Factory | Premium Cashew Processing & Export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --green-dark: #1a4d2e;
+      --green-mid: #2d7a4f;
+      --green-light: #4caf76;
+      --gold: #c9a227;
+      --gold-light: #e8c448;
+      --cream: #fdf6e3;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-mid: #444;
+      --text-light: #777;
+      --shadow: 0 8px 40px rgba(0,0,0,0.10);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* ── TOPBAR ─────────────────────────────── */
+    .topbar {
+      background: var(--green-dark);
+      color: rgba(255,255,255,.75);
+      font-size: 0.8rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: rgba(255,255,255,.75); text-decoration: none; margin-left: 16px; }
+    .topbar a:hover { color: var(--gold-light); }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .topbar-left span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── NAVBAR ──────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      transition: all .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.14); }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span { color: var(--gold); }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--green-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--gold-light);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: .92rem;
+      letter-spacing: .3px;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color .2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--green-dark);
+      color: var(--white) !important;
+      padding: 8px 22px;
+      border-radius: 30px;
+      transition: background .3s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; font-size: 1.4rem; cursor: pointer; color: var(--green-dark); }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(15,45,25,.82) 0%, rgba(15,45,25,.45) 60%, rgba(0,0,0,.15) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+      padding: 0 8%;
+      animation: heroIn 1s ease both;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,162,39,.2);
+      border: 1px solid rgba(201,162,39,.5);
+      color: var(--gold-light);
+      font-size: .78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.82);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(201,162,39,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(201,162,39,.55); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,.6);
+      transition: all .3s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+    .hero-dots {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 3;
+    }
+    .hero-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.4);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .hero-dot.active { background: var(--gold); width: 28px; border-radius: 5px; }
+    .hero-stats {
+      position: absolute; bottom: 50px; right: 6%;
+      display: flex; gap: 20px; z-index: 3;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-align: center;
+      color: var(--white);
+    }
+    .hero-stat strong { display: block; font-size: 1.6rem; font-family: 'Playfair Display',serif; color: var(--gold-light); }
+    .hero-stat span { font-size: .78rem; opacity: .8; }
+
+    /* ── SECTIONS SHARED ─────────────────────── */
+    section { padding: 90px 5%; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 2px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-sub {
+      color: var(--text-mid);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-label { justify-content: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ── ABOUT ───────────────────────────────── */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-top: 50px;
+    }
+    .about-images {
+      position: relative;
+      height: 480px;
+    }
+    .about-img {
+      position: absolute;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .about-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .about-img:hover img { transform: scale(1.04); }
+    .about-img.main { width: 75%; height: 360px; top: 0; left: 0; }
+    .about-img.accent { width: 55%; height: 240px; bottom: 0; right: 0; border: 5px solid var(--white); }
+    .about-badge {
+      position: absolute;
+      top: 30px; right: 0;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 16px 22px;
+      border-radius: 12px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      z-index: 2;
+    }
+    .about-badge strong { display: block; font-size: 2rem; color: var(--gold-light); }
+    .about-badge span { font-size: .78rem; opacity: .8; }
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .about-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .about-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .about-card-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .about-card h4 { font-size: .92rem; margin-bottom: 4px; }
+    .about-card p { font-size: .8rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ── PRODUCTS ────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .product-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 16px 50px rgba(0,0,0,0.13); }
+    .product-img {
+      height: 220px; overflow: hidden; position: relative;
+    }
+    .product-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .product-body { padding: 22px; }
+    .product-body h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--green-dark); }
+    .product-body p { font-size: .87rem; color: var(--text-light); line-height: 1.6; margin-bottom: 18px; }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent;
+      color: var(--green-mid);
+      font-weight: 600;
+      font-size: .85rem;
+      padding: 9px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: 2px solid var(--green-mid);
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+
+    /* ── SERVICES ────────────────────────────── */
+    .services { background: var(--green-dark); }
+    .services .section-label { color: var(--gold-light); }
+    .services .section-label::before { background: var(--gold-light); }
+    .services .section-title { color: var(--white); }
+    .services .section-sub { color: rgba(255,255,255,.7); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .service-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .service-card:hover::before { opacity: .08; }
+    .service-icon {
+      width: 64px; height: 64px;
+      background: rgba(201,162,39,.15);
+      border: 2px solid rgba(201,162,39,.4);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--gold-light);
+      margin: 0 auto 20px;
+      transition: all .3s;
+      position: relative; z-index: 1;
+    }
+    .service-card:hover .service-icon { background: var(--gold); color: var(--green-dark); border-color: var(--gold); }
+    .service-card h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 10px; position: relative; z-index: 1; }
+    .service-card p { color: rgba(255,255,255,.65); font-size: .87rem; line-height: 1.65; position: relative; z-index: 1; }
+
+    /* ── WHY CHOOSE US ───────────────────────── */
+    .why { background: linear-gradient(135deg, #f5fff8 0%, #fffdf0 100%); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .why-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: all .3s;
+      border-bottom: 3px solid transparent;
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-bottom-color: var(--gold); }
+    .why-icon {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 18px;
+    }
+    .why-icon.g1 { background: #e8f5e9; color: #2d7a4f; }
+    .why-icon.g2 { background: #fff8e1; color: #c9a227; }
+    .why-icon.g3 { background: #e3f2fd; color: #1565c0; }
+    .why-icon.g4 { background: #fce4ec; color: #c62828; }
+    .why-icon.g5 { background: #f3e5f5; color: #7b1fa2; }
+    .why-icon.g6 { background: #e0f7fa; color: #00838f; }
+    .why-card h3 { font-size: 1.05rem; color: var(--green-dark); margin-bottom: 10px; }
+    .why-card p { font-size: .85rem; color: var(--text-light); line-height: 1.65; }
+
+    /* ── PROCESS ─────────────────────────────── */
+    .process { background: var(--white); }
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 60px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 38px; left: 5%; right: 5%;
+      height: 2px;
+      background: linear-gradient(to right, var(--green-mid), var(--gold));
+    }
+    .process-step {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 0 12px;
+      position: relative;
+    }
+    .step-circle {
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--green-mid);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      position: relative; z-index: 2;
+      transition: all .3s;
+      box-shadow: 0 4px 16px rgba(45,122,79,.18);
+    }
+    .step-circle:hover { background: var(--green-dark); border-color: var(--gold); }
+    .step-circle:hover .step-num,
+    .step-circle:hover .step-icon { color: var(--white); }
+    .step-num { font-size: .72rem; color: var(--green-mid); font-weight: 700; letter-spacing: 1px; }
+    .step-icon { font-size: 1.4rem; color: var(--green-mid); margin-top: 2px; }
+    .step-circle:hover .step-icon { color: var(--gold-light); }
+    .process-step h4 { font-size: .92rem; color: var(--green-dark); margin-bottom: 6px; }
+    .process-step p { font-size: .79rem; color: var(--text-light); line-height: 1.55; }
+
+    /* ── GALLERY ─────────────────────────────── */
+    .gallery { background: var(--cream); }
+    .gallery-grid {
+      columns: 4;
+      column-gap: 16px;
+      margin-top: 50px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,77,46,.6);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: var(--white);
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+
+    /* ── TESTIMONIALS ────────────────────────── */
+    .testimonials { background: var(--green-dark); overflow: hidden; }
+    .testimonials .section-label { color: var(--gold-light); }
+    .testimonials .section-label::before { background: var(--gold-light); }
+    .testimonials .section-title { color: var(--white); }
+    .testimonials-carousel { display: flex; gap: 24px; margin-top: 50px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+    .testimonials-carousel::-webkit-scrollbar { display: none; }
+    .testi-card {
+      min-width: 320px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      flex-shrink: 0;
+    }
+    .testi-stars { color: var(--gold); font-size: .9rem; margin-bottom: 16px; }
+    .testi-text { color: rgba(255,255,255,.85); font-size: .95rem; line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+    .testi-author strong { display: block; color: var(--white); font-size: .95rem; }
+    .testi-author span { font-size: .8rem; color: rgba(255,255,255,.55); }
+
+    /* ── CONTACT ─────────────────────────────── */
+    .contact { background: linear-gradient(135deg, #f0faf4 0%, #fffdf0 100%); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 50px;
+    }
+    .contact-info h3 { font-size: 1.4rem; color: var(--green-dark); margin-bottom: 24px; }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: var(--green-dark);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-item h4 { font-size: .9rem; color: var(--green-dark); margin-bottom: 4px; }
+    .contact-item p { font-size: .87rem; color: var(--text-mid); line-height: 1.6; }
+    .map-embed { margin-top: 28px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    .map-embed iframe { width: 100%; height: 200px; border: none; }
+    .contact-form { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); }
+    .contact-form h3 { font-size: 1.4rem; color: var(--green-dark); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .88rem; font-weight: 500; color: var(--text-dark); margin-bottom: 8px; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e8ede9;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: .92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color .25s;
+      background: #fafafa;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--green-mid); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--green-dark);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all .3s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover { background: var(--gold); color: var(--text-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,162,39,.35); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--green-mid);
+    }
+    .form-success i { font-size: 2.5rem; margin-bottom: 12px; }
+
+    /* ── CTA BANNER ──────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, #e8b820 100%);
+      padding: 60px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .cta-banner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--green-dark); }
+    .cta-banner p { color: rgba(26,77,46,.75); font-size: 1rem; margin-top: 6px; }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-dark);
+      color: var(--white);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all .3s;
+      white-space: nowrap;
+    }
+    .btn-dark:hover { background: var(--text-dark); transform: translateY(-2px); }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: #0f2d1a;
+      color: rgba(255,255,255,.7);
+      padding: 70px 5% 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand .logo { color: var(--white); font-size: 1.3rem; }
+    .footer-brand p { font-size: .87rem; line-height: 1.75; margin: 16px 0 22px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none; font-size: .9rem;
+      transition: all .25s;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--green-dark); }
+    .footer-col h4 { color: var(--white); font-size: 1rem; margin-bottom: 18px; position: relative; padding-bottom: 12px; }
+    .footer-col h4::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 30px; height: 2px;
+      background: var(--gold);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      font-size: .88rem;
+      transition: color .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); padding-left: 4px; }
+    .footer-contact-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; font-size: .87rem; }
+    .footer-contact-item i { color: var(--gold); width: 16px; margin-top: 3px; flex-shrink: 0; }
+    .footer-bottom {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .83rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom a { color: rgba(255,255,255,.5); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold-light); }
+
+    /* ── SCROLL ANIMATIONS ───────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── BACK TO TOP ─────────────────────────── */
+    .back-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 48px; height: 48px;
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0; pointer-events: none;
+      transition: all .3s;
+      text-decoration: none;
+      z-index: 500;
+    }
+    .back-top.show { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--gold); transform: translateY(-3px); }
+
+    /* ── MOBILE NAV ──────────────────────────── */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      position: absolute;
+      top: 70px; left: 0; right: 0;
+      padding: 20px 5%;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text-dark);
+      padding: 12px 0;
+      font-weight: 500;
+      border-bottom: 1px solid #f0f0f0;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--green-mid); }
+
+    /* ── RIPPLE ──────────────────────────────── */
+    .ripple { position: relative; overflow: hidden; }
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+      animation: ripple .6s ease-out;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(4); opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { columns: 3; }
+      .process-steps::before { display: none; }
+      .process-step { min-width: 120px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .topbar { display: none; }
+      .hamburger { display: block; }
+      .hero-stats { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-images { height: 280px; }
+      .about-img.main { width: 80%; height: 240px; }
+      .about-img.accent { width: 60%; height: 180px; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { columns: 2; }
+      .process-steps { gap: 12px; }
+      .process-steps::before { display: none; }
+      .cta-banner { flex-direction: column; text-align: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { columns: 1; }
+      section { padding: 60px 5%; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span><i class="fas fa-map-marker-alt"></i> Udupi District, Karnataka – 576223, India</span>
+    <span><i class="fas fa-clock"></i> Mon–Sat: 9AM – 6PM</span>
+  </div>
+  <div>
+    <a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 98765 43210</a>
+    <a href="mailto:info@democashewfactory.com"><i class="fas fa-envelope"></i> info@democashewfactory.com</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+    Demo <span>Cashew</span> Factory
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1627820752174-acae1b399128?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1729796350013-ebb27f079c76?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+    <div class="hero-slide" style="background-image:url('https://media.istockphoto.com/id/2212600938/photo/close-up-view-of-fresh-organic-cashews-in-a-bowl-shot-on-rustic-table.jpg?s=1024x1024&w=is&k=20&c=pOIExdw85kActSZuIujBA1ZR5uHPXP-8BqLYsTgvveY=')"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> Trusted Since 2010</div>
+    <h1>Premium Cashew<br><em>Processing & Export</em></h1>
+    <p>Delivering Quality, Freshness & Trust Worldwide — straight from our state-of-the-art processing unit in coastal Karnataka.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary ripple"><i class="fas fa-leaf"></i> Explore Products</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>15+</strong><span>Years Expertise</span></div>
+    <div class="hero-stat"><strong>40+</strong><span>Export Countries</span></div>
+    <div class="hero-stat"><strong>500T</strong><span>Monthly Output</span></div>
+  </div>
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal-left">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">About <em>Demo Cashew Factory</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-images reveal-left">
+      <div class="about-img main">
+        <img src="https://media.istockphoto.com/id/1715187604/photo/biofuel-boiler-house-wood-chips-transportation-system.jpg?s=1024x1024&w=is&k=20&c=jIrAXqjO-pYQcSicTM5qlB-ozLsZzECbHghOkpWC2u4=" alt="Cashew Factory" />
+      </div>
+      <div class="about-img accent">
+        <img src="https://images.unsplash.com/photo-1729010874499-100fc22ca400?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashew Processing" />
+      </div>
+      <div class="about-badge">
+        <strong>15+</strong>
+        <span>Years of<br/>Excellence</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">A Modern <em>Processing Unit</em> Built for the World</h2>
+      <p class="section-sub" style="max-width:100%;margin-bottom:28px;">
+        Established in 2010, Demo Cashew Factory has grown into one of India's premier cashew processing and export enterprises. Located in Karnataka's cashew belt, we combine traditional expertise with cutting-edge automation to deliver consistently superior products to buyers across 40+ countries.
+      </p>
+      <p class="section-sub" style="max-width:100%;margin-bottom:32px;font-size:.9rem;">
+        Our FSSC 22000-certified facility maintains the highest hygiene standards at every stage — from raw nut procurement to final sealed packaging. We take pride in zero-compromise quality control, transparent sourcing, and reliable delivery timelines.
+      </p>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-industry"></i></div>
+          <div><h4>Modern Infrastructure</h4><p>Fully automated processing lines with real-time quality checks.</p></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-globe"></i></div>
+          <div><h4>Global Reach</h4><p>Exporting to Europe, USA, Middle East & Southeast Asia.</p></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-certificate"></i></div>
+          <div><h4>Certified Quality</h4><p>FSSC 22000, APEDA & FSSAI certified operations.</p></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fas fa-leaf"></i></div>
+          <div><h4>Sustainable Sourcing</h4><p>Directly partnered with farmers for traceable raw cashews.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="text-center reveal">
+    <div class="section-label">Our Range</div>
+    <h2 class="section-title">Explore Our <em>Product Line</em></h2>
+    <p class="section-sub">Every cashew grade processed to perfection — from premium whole kernels to delicious flavored varieties.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="https://plus.unsplash.com/premium_photo-1726729232870-229021b22506?q=80&w=1129&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Whole Cashews" />
+        <span class="product-tag">Best Seller</span>
+      </div>
+      <div class="product-body">
+        <h3>Whole Cashews</h3>
+        <p>Premium W180, W210, W240 & W320 grades. Ivory-white, buttery kernels ideal for retail, confectionery and food manufacturing.</p>
+        <a href="#contact" class="btn-sm"><i class="fas fa-eye"></i> View Details</a>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1726771517475-e7acdd34cd8a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Broken Cashews" />
+        <span class="product-tag">Value Grade</span>
+      </div>
+      <div class="product-body">
+        <h3>Broken Cashews</h3>
+        <p>Splits, butts, and small pieces — perfect for bakeries, dairy products, and industrial food processors at competitive prices.</p>
+        <a href="#contact" class="btn-sm"><i class="fas fa-eye"></i> View Details</a>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1686721635283-70e6344183e1?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Roasted Cashews" />
+        <span class="product-tag">Ready to Eat</span>
+      </div>
+      <div class="product-body">
+        <h3>Roasted Cashews</h3>
+        <p>Lightly dry-roasted to golden perfection. Packed under nitrogen-flushed conditions for maximum freshness and extended shelf life.</p>
+        <a href="#contact" class="btn-sm"><i class="fas fa-eye"></i> View Details</a>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1589532768010-7542a8cd01d8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Flavored Cashews" />
+        <span class="product-tag">New</span>
+      </div>
+      <div class="product-body">
+        <h3>Flavored Cashews</h3>
+        <p>Salt & pepper, masala, honey glaze, and more. Available for private-label packaging tailored to your brand requirements.</p>
+        <a href="#contact" class="btn-sm"><i class="fas fa-eye"></i> View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="text-center reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Core <em>Services</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.7)">End-to-end cashew solutions — from raw nut to doorstep delivery anywhere in the world.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-cogs"></i></div>
+      <h3>Cashew Processing</h3>
+      <p>Full-cycle processing using automated shelling, steaming, and peeling machines that guarantee uniform kernel quality.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-boxes"></i></div>
+      <h3>Packaging & Grading</h3>
+      <p>Multi-layer, food-grade packaging available in vacuum pouches, tins, and bulk bags compliant with international standards.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-ship"></i></div>
+      <h3>Export & Supply</h3>
+      <p>Door-to-port logistics, customs documentation, and reliable dispatch to over 40 countries across 5 continents.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-truck-loading"></i></div>
+      <h3>Bulk Orders</h3>
+      <p>Scalable capacity for FCL and LCL containers. Consistent pricing and dedicated account management for large buyers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="text-center reveal">
+    <div class="section-label">Our Advantage</div>
+    <h2 class="section-title">Why Choose <em>Demo Cashew Factory</em></h2>
+    <p class="section-sub">Six compelling reasons our clients trust us with their sourcing year after year.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon g1"><i class="fas fa-medal"></i></div>
+      <h3>Premium Quality</h3>
+      <p>Every kernel is manually inspected and machine-graded to ensure zero defects and consistent sizing.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon g2"><i class="fas fa-shield-alt"></i></div>
+      <h3>Hygienic Processing</h3>
+      <p>ISO-certified clean-room environments with regular audits and rigorous food safety protocols.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon g3"><i class="fas fa-globe-americas"></i></div>
+      <h3>Global Export</h3>
+      <p>Licensed exporter with APEDA registration serving buyers across USA, Europe and the Middle East.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon g4"><i class="fas fa-tags"></i></div>
+      <h3>Affordable Pricing</h3>
+      <p>Direct farm sourcing and efficient operations translate to competitive prices without quality compromise.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon g5"><i class="fas fa-clock"></i></div>
+      <h3>On-Time Delivery</h3>
+      <p>Committed delivery schedules backed by in-house logistics coordination and third-party freight partners.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon g6"><i class="fas fa-headset"></i></div>
+      <h3>Dedicated Support</h3>
+      <p>A responsive team to assist with sampling, documentation, compliance, and post-shipment support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="text-center reveal">
+    <div class="section-label">How It's Made</div>
+    <h2 class="section-title">Our <em>Processing Workflow</em></h2>
+    <p class="section-sub">A meticulous 5-stage journey from raw nut to export-ready cashew kernel.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-circle">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-seedling"></i></div>
+      </div>
+      <h4>Raw Cashew Procurement</h4>
+      <p>Directly sourced from trusted farms in Karnataka, Goa & African origins.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-fire"></i></div>
+      </div>
+      <h4>Shelling & Peeling</h4>
+      <p>Steam-roasted shells are cracked by precision machines, testa removed gently.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-sort-amount-up"></i></div>
+      </div>
+      <h4>Grading</h4>
+      <p>Optical sorters and human graders classify kernels into international grades.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-box-open"></i></div>
+      </div>
+      <h4>Packaging</h4>
+      <p>Vacuum-sealed food-grade bags or tins, moisture-proof and nitrogen-flushed.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">
+        <div class="step-num">05</div>
+        <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+      </div>
+      <h4>Distribution</h4>
+      <p>FCL/LCL shipment with full documentation, reefer support for long hauls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="text-center reveal">
+    <div class="section-label">Visual Tour</div>
+    <h2 class="section-title">Our Factory <em>Gallery</em></h2>
+    <p class="section-sub">A glimpse into our world-class facilities and premium products.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1687640511940-bcdee48f3ee0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashews" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Factory" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1726768985970-dde12087d972?q=80&w=1123&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashew Grade" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1674076592971-716676c4ba9c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Processing" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://media.istockphoto.com/id/1200223468/photo/packet-of-raw-unsalted-cashew-nuts.jpg?s=2048x2048&w=is&k=20&c=Kw-BC5wwQpDYMfiA7QkAbltG2CK_ofIZu_CE-OCDtAE=" alt="Packaging" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1598049025533-dbd5c11c2462?q=80&w=1134&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cashew Nuts" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://plus.unsplash.com/premium_photo-1725467480507-bc3656f740de?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Export" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://media.istockphoto.com/id/510227821/photo/dry-fruit_gift-box.jpg?s=1024x1024&w=is&k=20&c=t6yYFDjQkWFyjZj3cEDp4W64HtUzH3AleMCUZNET6nw=" alt="Cashew Products" />
+      <div class="overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="text-center reveal">
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-title">What Our <em>Buyers Say</em></h2>
+  </div>
+  <div class="testimonials-carousel reveal">
+    <div class="testi-card">
+      <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"Exceptional product quality and perfectly accurate grades every shipment. Demo Cashew Factory is now our exclusive supplier for all cashew requirements in Germany."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">H</div>
+        <div>
+          <strong>Hans Müller</strong>
+          <span>Procurement Head, NutriSnacks GmbH, Germany</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"Their documentation is always on time and the kernels arrive in pristine condition. We've been importing W320s for two years — zero complaints from our retail chain."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <strong>Aisha Al-Rashidi</strong>
+          <span>Import Manager, Gulf Foods LLC, UAE</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      <p class="testi-text">"Best price-to-quality ratio we've found in the Indian market. The flavored cashews are a huge hit with our customers in Singapore. Highly recommended exporter."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">L</div>
+        <div>
+          <strong>Lim Wei Jun</strong>
+          <span>CEO, Tropical Gourmet Pte. Ltd., Singapore</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="testi-text">"Professional team, smooth communication and the quality certificates are always up to date. We've scaled from 2 containers to 10 per quarter with absolute confidence."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <strong>Sarah Thompson</strong>
+          <span>Sourcing Director, Harvest Foods Inc., USA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div>
+    <h2>Ready to Source Premium Cashews?</h2>
+    <p>Get a free sample kit and competitive quote within 24 hours.</p>
+  </div>
+  <a href="#contact" class="btn-dark"><i class="fas fa-envelope"></i> Request a Quote</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="text-center reveal">
+    <div class="section-label">Reach Out</div>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+    <p class="section-sub">Whether you need a bulk quote, product samples, or export documentation — we're here for you.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <h3>Contact Information</h3>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <h4>Factory Address</h4>
+          <p>Survey No. 45/B, KIADB Industrial Area,<br/>Udupi District, Karnataka – 576223, India</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+        <div>
+          <h4>Phone</h4>
+          <p>+91 98765 43210<br/>+91 80901 23456 (WhatsApp)</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <h4>Email</h4>
+          <p>info@democashewfactory.com<br/>exports@democashewfactory.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Monday – Saturday: 9:00 AM – 6:00 PM IST</p>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124392.24073099!2d74.68173!3d13.34140!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbca5d4f0d96a7d%3A0x7c9c56e9c12cf8d5!2sUdupi%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div id="formContainer">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="fname" placeholder="John Smith" />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="femail" placeholder="john@company.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+1 234 567 890" />
+            </div>
+            <div class="form-group">
+              <label>Inquiry Type</label>
+              <select id="ftype">
+                <option value="">Select...</option>
+                <option>Bulk Order / Export</option>
+                <option>Product Sample Request</option>
+                <option>Pricing Inquiry</option>
+                <option>General</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea id="fmessage" placeholder="Tell us about your requirements — quantity, grade, destination country..."></textarea>
+          </div>
+          <button class="btn-submit ripple" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i>
+          <h3 style="color:var(--green-dark)">Message Sent!</h3>
+          <p style="color:var(--text-mid);margin-top:8px">Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+        Demo <span>Cashew</span> Factory
+      </a>
+      <p>A world-class cashew processing and export enterprise rooted in Karnataka's coastal heritage, delivering premium cashew kernels to global buyers with trust, quality, and precision.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Products</a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+        <li><a href="#process"><i class="fas fa-chevron-right"></i> Our Process</a></li>
+        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Products</h4>
+      <ul>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Whole Cashews (W180–W320)</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Broken Cashews</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Roasted Cashews</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Flavored Cashews</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Cashew Splits</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Private Label</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Survey No. 45/B, KIADB Industrial Area, Udupi, Karnataka – 576223</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+91 98765 43210</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>info@democashewfactory.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-certificate"></i>
+        <span>FSSC 22000 | APEDA | FSSAI Certified</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Demo Cashew Factory. All rights reserved.</span>
+    <div>
+      <a href="#">Privacy Policy</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="#">Terms of Use</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+  // ── HERO SLIDER ──────────────────────────────
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+
+  function goSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  setInterval(() => goSlide((currentSlide + 1) % slides.length), 5000);
+
+  // ── NAVBAR SCROLL ────────────────────────────
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add('scrolled');
+      backTop.classList.add('show');
+    } else {
+      navbar.classList.remove('scrolled');
+      backTop.classList.remove('show');
+    }
+  });
+
+  // ── MOBILE MENU ──────────────────────────────
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── SCROLL REVEAL ────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── RIPPLE EFFECT ────────────────────────────
+  document.querySelectorAll('.ripple').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple-effect';
+      ripple.style.cssText = `width:${size}px;height:${size}px;top:${y}px;left:${x}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+    });
+  });
+
+  // ── FORM SUBMIT ──────────────────────────────
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg = document.getElementById('fmessage').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in Name, Email and Message before sending.');
+      return;
+    }
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
